@@ -1,0 +1,97 @@
+/* ===== Gauge Styling ===== */
+.gauge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.gauge {
+  width: 200px;
+  height: 100px;
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: #eee;
+  stroke-width: 15;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: #4cafef;
+  stroke-width: 15;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.gauge-text {
+  font-size: 1.4rem;
+  font-weight: bold;
+  fill: #333;
+}
+
+/* ===== Profile Page Styling ===== */
+.profile-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.profile-main {
+  flex: 1;
+  padding: 2rem;
+  background: #f9f9f9;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.profile-info h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.profile-info p {
+  margin: 0.3rem 0;
+  color: #666;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4cafef;
+}
+
+.profile-insights {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.insights-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.insights-text p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.trend-up {
+  color: green;
+  font-weight: bold;
+}
+
+.trend-down {
+  color: red;
+  font-weight: bold;
+}

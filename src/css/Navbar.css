@@ -1,0 +1,71 @@
+/* Base styles (Desktop first) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  padding: 1rem 2rem;
+  color: white;
+  position: fixed;
+  top: 0;
+  width: 95vw;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo1 {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffebf9;
+}
+
+/* ✅ Tablet screens */
+/* Default: hide hamburger on big screens */
+.menu-toggle {
+  display: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  position: relative;
+  left: -5%;
+}
+
+/* Mobile screens: show hamburger */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none; /* Hide menu initially */
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    flex-direction: column;
+    width: 100%;
+    padding: 1rem 0;
+    text-align: center;
+  }
+
+  .nav-links.active {
+    display: flex; /* Show menu when active */
+
+  }
+}

@@ -1,0 +1,190 @@
+/* ===========================
+   DASHBOARD LAYOUT
+=========================== */
+.dashboard {
+  display: flex;
+  height: 85vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background:linear-gradient(toright  , white, #d9d9d9, #f9f9f9);;
+  padding: 1.5rem;
+  overflow-y: auto;
+  height: 91vh;
+  margin-left: 250px;
+}
+
+
+
+/* ===========================
+   TOPBAR
+=========================== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.topbar h1 {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.search input {
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* ===========================
+   CARDS
+=========================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  color: #6a11cb;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+/* ===========================
+   CHARTS
+=========================== */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.chart {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.chart h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    height: auto;
+    width: 100%;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+.exam-history {
+  margin-top: 2rem;
+  /* background: white; */
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 10px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    height: 40vh;
+    min-height: 30vh;
+ 
+}
+
+.exam-history h2 {
+  margin-bottom: 1rem;
+}
+
+.exam-history table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.exam-history th, 
+.exam-history td {
+  text-align: left;
+  padding: 0.8rem;
+  border-bottom: 1px solid #eee;
+}
+
+.exam-history th {
+  background: #292828;
+  color: white;
+  font-weight: 600;
+}
+
+.exam-history td {
+  font-size: 0.9rem;
+}
+.view{
+    position: relative;
+    left: 200%;
+    top: 10px;
+}
+.red {
+  background-color: red;
+  display: inline-block;
+  z-index: 1;
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  position: relative;
+  top: -85%;
+  left: 52%;
+  animation: Pulse 1.3s ease infinite;
+}
+
+@keyframes Pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,118 @@
+.profile-page {
+  display: flex;
+}
+
+.profile-main {
+  margin-left: 250px; /* space for sidebar */
+  padding: 2rem;
+  width: 100%;
+  background: #f9f9f9;
+  min-height: 100vh;
+}
+
+/* Header */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.profile-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4caf50;
+}
+
+/* Insights */
+.profile-insights {
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.insights-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.insights-text {
+  font-size: 1rem;
+}
+
+.trendUp {
+  color: green;
+  font-weight: bold;
+  display: inline-block;
+}
+.trendDown{
+    color: red;
+    font-weight: bold;
+    display: inline-block;
+}
+.up {
+  display: inline-block;
+  animation: bounceUp 1s infinite;
+}
+
+@keyframes bounceUp {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.down {
+  display: inline-block;
+  animation: bounceDown 1s infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Exam History */
+.profile-history {
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.profile-history table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-history th,
+.profile-history td {
+  padding: 0.8rem;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.profile-history th {
+  background: #000;
+  color: #fff;
+}

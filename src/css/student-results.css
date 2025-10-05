@@ -1,0 +1,59 @@
+.main-content {
+  display: flex;
+}
+.exam-History {
+  /* margin-top: 1rem; */
+  margin-left: 250px;
+  /* background: white; */
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  height: 90vh;              /* fixed height */
+  width: 90%;
+  overflow-y: auto;
+  /* border: 0.5px solid black;          make it scrollable */
+}
+
+/* Sticky heading */
+.exam-History h2 {
+  position: sticky;
+  top: -4%;
+  background: white;       /* keep it solid */
+  padding: 1.5rem;           /* increase height */
+  font-size: 1.5rem;       /* make the title stand out */
+  border-bottom: 1px solid #ddd; /* visual separation */
+  z-index: 3;              /* above table headers */
+  margin: 0;               /* remove unwanted gaps */
+}
+
+
+/* Table styling */
+.exam-History table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Sticky table header */
+.exam-History thead th {
+  position: sticky;
+  top: 3.5rem;            /* adjust for taller h2 */
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+  z-index: 2;
+  padding: 0.8rem;
+}
+
+
+/* Table rows */
+.exam-History th, 
+.exam-History td {
+  text-align: left;
+  padding: 0.8rem;
+  border-bottom: 1px solid #eee;
+}
+
+.exam-History td {
+  font-size: 0.9rem;
+}
