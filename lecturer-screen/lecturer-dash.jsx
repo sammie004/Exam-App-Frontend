@@ -1,17 +1,23 @@
 import React, { useState, useEffect } from 'react'
 import '../src/css/LecturerAuth.css'
+import Modal from 'react-modal'
+
+Modal.setAppElement('#root') // important for accessibility
 
 const images = [
   '../images/male1.jpg',
   '../images/femaile1.jpg',
   '../images/male2.jpg'
 ]
+
 const LecturerAuth = () => {
   const [isSignUp, setIsSignUp] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [modalMessage, setModalMessage] = useState('')
   const [email, setEmail] = useState('')
-  const [full_name, setfull_name] = useState('')
-  const [department, setdepartment] = useState('')
-  const [password, setpassword] = useState('')
+  const [full_name, setFullName] = useState('')
+  const [department, setDepartment] = useState('')
+  const [password, setPassword] = useState('')
   const [currentImage, setCurrentImage] = useState(0)
 
   // Cycle through background images
@@ -25,6 +31,35 @@ const LecturerAuth = () => {
   const redirect = () => {
     window.location.href = '/lecturer-dashboard'
   }
+
+  const handleSignUp = () => {
+    if (!full_name || !email || !department || !password) {
+      setModalMessage('Those fields can’t be left empty')
+      setIsModalOpen(true)
+      setTimeout(() => {
+        setIsModalOpen(false)
+      }, 3000)
+      return
+    }
+
+    if (password.length < 8) {
+      setModalMessage('Your password is too short (minimum 8 characters)')
+      setIsModalOpen(true)
+      setTimeout(() => {
+        setIsModalOpen(false)
+      }, 3000)
+      return
+    }
+
+    // Success
+    setModalMessage('✅ Sign-up successful!')
+    setIsModalOpen(true)
+    setTimeout(() => {
+      setIsModalOpen(false)
+      setIsSignUp(false)
+    }, 3000)
+  }
+
   return (
     <div className='auth-wrapper'>
       {/* LEFT SIDE - IMAGE SLIDESHOW */}
@@ -54,7 +89,7 @@ const LecturerAuth = () => {
                   type='text'
                   placeholder='Full Name'
                   value={full_name}
-                  onChange={e => setfull_name(e.target.value)}
+                  onChange={e => setFullName(e.target.value)}
                 />
                 <select
                   name='department'
@@ -90,15 +125,19 @@ const LecturerAuth = () => {
               type='password'
               placeholder='Password'
               value={password}
-              onChange={e => setpassword(e.target.value)}
+              onChange={e => setPassword(e.target.value)}
             />
 
             <button
               type='submit'
               className='auth-btn'
               onClick={e => {
-                e.preventDefault() // Prevent form submission
-                redirect() // Now redirect will work
+                e.preventDefault()
+                if (isSignUp) {
+                  handleSignUp()
+                } else {
+                  redirect()
+                }
               }}
             >
               {isSignUp ? 'Sign Up' : 'Sign In'}
@@ -113,6 +152,22 @@ const LecturerAuth = () => {
           </p>
         </div>
       </div>
+
+      {/* Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onRequestClose={() => setIsModalOpen(false)}
+        className={`toast-content ${
+          modalMessage.startsWith('✅')
+            ? 'toast-success toast-enter'
+            : 'toast-error toast-enter'
+        }`}
+        overlayClassName='toast-overlay'
+      >
+        <div>
+          <span>{modalMessage}</span>
+        </div>
+      </Modal>
     </div>
   )
 }

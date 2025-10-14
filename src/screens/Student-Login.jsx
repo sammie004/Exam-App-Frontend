@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import Aos from 'aos'
 import 'aos/dist/aos.css'
+import Modal from 'react-modal'
 import '../css/Login.css'
+
 const StudentLogin = () => {
   useEffect(() => {
     Aos.init({
@@ -10,13 +12,19 @@ const StudentLogin = () => {
       once: true,
       mirror: false
     })
-  })
+  }, [])
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [Mssg, setMssg] = useState('')
+
   const handleLogin = async e => {
     e.preventDefault()
     if (!email || !password) {
-      alert('Please fill all the fields')
+      setIsModalOpen(true)
+      setMssg('Those fields can’t be left empty ❌')
+      setTimeout(() => setIsModalOpen(false), 3000)
       return
     }
 
@@ -24,29 +32,38 @@ const StudentLogin = () => {
       const url = 'http://localhost:3000/api/student/login'
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       })
 
-      const data = await response.json() // ✅ FIXED
+      const data = await response.json()
 
       if (!response.ok) {
-        alert(`❌ ${data.message}`)
+        setIsModalOpen(true)
+        setMssg(`❌ ${data.message}`)
+        setTimeout(() => setIsModalOpen(false), 3000)
         return
       }
 
-      alert(`✅ ${data.message}`)
-      localStorage.setItem('token', data.token) // ✅ will now save
-      localStorage.setItem('Username', data.Username) // ✅ will now save
-      localStorage.setItem('student-id', data.student_id) // ✅ will now save
-      localStorage.setItem('email', data.email)
-      localStorage.setItem('department', data.department) // ✅ will now save
+      setIsModalOpen(true)
+      setMssg('✅ Login successful!')
+      setTimeout(() => setIsModalOpen(false), 2000)
 
-      window.location.href = '/Student-Dashboard'
+      // Store user info
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('Username', data.Username)
+      localStorage.setItem('student-id', data.student_id)
+      localStorage.setItem('email', data.email)
+      localStorage.setItem('department', data.department)
+
+      // Redirect
+      setTimeout(() => {
+        window.location.href = '/Student-Dashboard'
+      }, 2000)
     } catch (error) {
-      alert(`❌ ${error.message}`)
+      setIsModalOpen(true)
+      setMssg(`❌ ${error.message}`)
+      setTimeout(() => setIsModalOpen(false), 3000)
     }
   }
 
@@ -66,7 +83,7 @@ const StudentLogin = () => {
             />
             <input
               type='password'
-              placeholder='password....'
+              placeholder='Password...'
               value={password}
               onChange={e => setPassword(e.target.value)}
               className='input-field'
@@ -74,9 +91,11 @@ const StudentLogin = () => {
             />
           </div>
         </form>
+
         <p className='redirecter'>
           Don't have an account? <a href='/student'>Sign Up</a>
         </p>
+
         <button
           type='submit'
           className='button'
@@ -86,7 +105,24 @@ const StudentLogin = () => {
           Login
         </button>
       </div>
+
+      {/* Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onRequestClose={() => setIsModalOpen(false)}
+        className={`toast-content ${
+          Mssg.startsWith('✅')
+            ? 'toast-success toast-enter'
+            : 'toast-error toast-enter'
+        }`}
+        overlayClassName='toast-overlay'
+      >
+        <div>
+          <span>{Mssg}</span>
+        </div>
+      </Modal>
     </div>
   )
 }
+
 export default StudentLogin
