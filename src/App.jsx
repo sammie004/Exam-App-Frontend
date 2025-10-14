@@ -15,6 +15,8 @@ import Results from './screens/student-results'
 import Profile from './screens/profile'
 import AvailableExams from './screens/Exams'
 import ExamPage from './screens/takeExams'
+import LecturerAuth from '../lecturer-screen/lecturer-dash'
+import Lec_dash from '../lecturer-screen/lec_dash'
 
 function AppWrapper () {
   return (
@@ -36,7 +38,9 @@ function App () {
     '/student-dashboard/settings',
     '/student-dashboard/results',
     '/student-dashboard/profile',
-    '/student-dashboard/exams'
+    '/student-dashboard/exams',
+    '/lecture-auth',
+    '/lecturer-dashboard'
   ]
 
   // ✅ Correct check for both static and dynamic paths
@@ -60,6 +64,8 @@ function App () {
         <Route path='/student-dashboard/profile' element={<Profile />} />
         <Route path='/student-dashboard/exams' element={<AvailableExams />} />
         <Route path='/exam/:id' element={<ExamPage />} />
+        <Route path='/lecture-auth' element={<LecturerAuth />} />
+        <Route path='/lecturer-dashboard' element={<Lec_dash />} />
       </Routes>
     </div>
   )

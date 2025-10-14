@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Aos from 'aos'
 import 'aos/dist/aos.css'
+import ASCIIText from '../components/ascii'
 import '../css/Landing.css'
 import SplitText from '../components/split-text'
 import { useEffect } from 'react'
@@ -39,7 +40,15 @@ function Landing () {
         </h1>
         <p>Your smart platform for taking and managing exams seamlessly.</p>
         <Link to='/pick' className='cta-btn'>
-          Get Started
+          <div className='ascii-wrapper'>
+            <ASCIIText
+              text='Get_Started'
+              asciiFontSize={6}
+              textFontSize={150}
+              enableWaves={true}
+            />
+            <span className='ascii-overlay-text'>Get Started</span>
+          </div>
         </Link>
       </section>
 

@@ -6,6 +6,10 @@ import Sidebar from '../components/sidebar'
 import { useNavigate } from 'react-router-dom'
 
 const AvailableExams = () => {
+  const token = localStorage.getItem('token')
+  if (!token) {
+    window.location.href = '/student-login'
+  }
   const navigate = useNavigate()
   const username = localStorage.getItem('Username')
   const email = localStorage.getItem('email')
@@ -47,7 +51,7 @@ const AvailableExams = () => {
 
   const takeexam = exam => {
     alert(`You're about to take ${exam.name}`)
-    navigate(`/Exam/${exam.subject_id}`,{state:{...exam,department}}) // 👈 pass subject_id instead of static exam.id
+    navigate(`/Exam/${exam.subject_id}`, { state: { ...exam, department } }) // 👈 pass subject_id instead of static exam.id
   }
 
   return (

@@ -34,7 +34,16 @@ const Settings = () => {
 
   const handleConfirmDelete = () => {
     if (confirmationText === 'DELETE') {
+      const id = localStorage.getItem('student-id')
+      const url = `http://localhost:3000/delete/${id}`
+      fetch(url, {
+        method: 'delete',
+        headers: {
+          'content-type': 'application/json'
+        }
+      })
       alert('Account deleted!')
+      localStorage.clear()
       setShowModal(false)
       setConfirmationText('')
       window.location.href = '/student-login'

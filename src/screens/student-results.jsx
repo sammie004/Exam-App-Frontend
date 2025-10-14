@@ -5,6 +5,10 @@ import 'aos/dist/aos.css'
 import '../css/student-results.css'
 
 const Results = () => {
+  const token = localStorage.getItem('token')
+  if (!token) {
+    window.location.href = '/student-login'
+  }
   useEffect(() => {
     Aos.init({
       duration: 700,
